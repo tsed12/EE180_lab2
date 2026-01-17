@@ -1,0 +1,17 @@
+Percent of time per function
+Capture, 44.2973%
+Grayscale, 20.346%
+Sobel, 18.0531%
+Display, 17.3036%
+
+Summary
+Frames per second, 79.3618
+Cycles per frame, 1.09673e+07
+Energy per frames (mJ), 17.6407
+Total frames, 17
+
+Hardware Stats (Cap + Gray + Sobel + Display)
+Instructions per cycle, 0.706758
+L1 misses per frame, 124977
+L1 misses per instruction, 0.0161613
+Instruction count per frame, 7.73308e+06

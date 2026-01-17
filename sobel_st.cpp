@@ -59,12 +59,11 @@ void runSobelST()
 
   // Keep track of the frames
   int i = 0;
-
+img_gray = Mat(IMG_HEIGHT, IMG_WIDTH, CV_8UC1);
+img_sobel = Mat(IMG_HEIGHT, IMG_WIDTH, CV_8UC1);
+namedWindow("Sobel Top", CV_WINDOW_AUTOSIZE);
   while (1) {
     // Allocate memory to hold grayscale and sobel images
-    img_gray = Mat(IMG_HEIGHT, IMG_WIDTH, CV_8UC1);
-    img_sobel = Mat(IMG_HEIGHT, IMG_WIDTH, CV_8UC1);
-
     pc_start(&perf_counters);
     src = cvQueryFrame(video_cap);
     pc_stop(&perf_counters);
@@ -90,7 +89,7 @@ void runSobelST()
     sobel_ic += perf_counters.ic.count;
 
     pc_start(&perf_counters);
-    namedWindow(top, CV_WINDOW_AUTOSIZE);
+    //namedWindow(top, CV_WINDOW_AUTOSIZE);
     imshow(top, img_sobel);
     pc_stop(&perf_counters);
 

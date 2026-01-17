@@ -41,7 +41,8 @@ extern struct opts opts;
 
 void sobelCalc(Mat& img_gray, Mat& img_sobel_out);
 void grayScale(Mat& img, Mat& img_gray_out);
-
+void grayScale_MT(cv::Mat& src, cv::Mat& dst, int start, int end);
+void sobelCalc_MT(cv::Mat& src, cv::Mat& dst, int start, int end);
 void runSobelST();
 void *runSobelMT(void *ptr);
 #endif

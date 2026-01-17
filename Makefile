@@ -1,6 +1,10 @@
 # Set compiler args
 CC=g++
-CFLAGS=-Wall -c -fno-tree-vectorize
+#CFLAGS=-Wall -c -fno-tree-vectorize
+# Added
+CFLAGS += -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -O3 -ffast-math
+#Added
+
 LDFLAGS=
 LDLIBS=-L /usr/lib $$(pkg-config --cflags --libs opencv) -pthread
 ifeq ($(shell arch), armv7l)
@@ -18,7 +22,10 @@ $(EXECUTABLE):$(OBJECTS)
 	$(CC) -o $@ $(LDFLAGS) $(OBJECTS) $(LDLIBS)
 
 .cpp.o:
-	$(CC) $(CFLAGS) $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
+	#$(CC) $(CFLAGS) $< -o $@
+
+
 
 run:
 	./sobel
